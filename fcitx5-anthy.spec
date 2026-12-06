@@ -13,7 +13,8 @@ BuildRequires:  gettext
 BuildRequires:  pkgconfig(anthy)
 
 # https://github.com/OpenMandrivaAssociation/distribution/issues/2918
-Requires: locales-extra-charsets
+# https://github.com/OpenMandrivaAssociation/distribution/issues/3442
+Requires: locales-extra-charsets anthy
 
 %description
 Anthy (Japanese IM) plugin for fcitx5.
