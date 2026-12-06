@@ -1,16 +1,16 @@
 Summary:	Anthy (Japanese IM) plugin for fcitx5
 Name:		fcitx5-anthy
-Version:	5.1.10
+Version:	5.1.12
 Release:	1
-Source0:	https://github.com/fcitx/fcitx5-anthy/archive/refs/tags/%{version}.tar.gz
+Source0:	https://github.com/fcitx/fcitx5-anthy/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 URL:		https://github.com/fcitx/fcitx5-anthy
-License:	GPLv2
+License:	GPL-2.0-or-later
 Group:		System/Internationalization
 BuildRequires:	cmake
 BuildRequires:  extra-cmake-modules
-BuildRequires:  fcitx5-devel
-BuildRequires:  lib64gettext-devel
-BuildRequires:  lib64anthy-devel
+BuildRequires:  pkgconfig(Fcitx5Core)
+BuildRequires:  gettext
+BuildRequires:  pkgconfig(anthy)
 
 # https://github.com/OpenMandrivaAssociation/distribution/issues/2918
 Requires: locales-extra-charsets
@@ -30,6 +30,7 @@ Anthy (Japanese IM) plugin for fcitx5.
 %find_lang %name
 
 %files -f %name.lang
+%license LICENSES/*
 %{_libdir}/fcitx5/libanthy.so
 %{_datadir}/fcitx5/addon/anthy.conf
 %{_datadir}/fcitx5/anthy/*
